@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModInfo>
+  <ID>06fdddcc-9b42-4f4a-a8e1-f1042908e1a2</ID>
+  <Name>Garden Wars</Name>
+  <Author>AlexTaldren</Author>
+  <Version>0.01</Version>
+  <ReleaseDate>2026-12-14</ReleaseDate>
+  <Category>Gameplay</Category>
+  <GameLanguage>EN</GameLanguage>
+  <Description>
+Garden Wars: a total-conversion campaign set long after FF8.
+Phase 0 proof build: changes Dr. Kadowaki's first line in a new game.
+  </Description>
+  <ReleaseNotes>
+0.01: Proof-of-pipeline text change (bghoke_2).
+  </ReleaseNotes>
+  <Link>https://github.com/AlexTaldren/FF8GardenWars</Link>
+</ModInfo>

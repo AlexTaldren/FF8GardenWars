@@ -1,0 +1,9 @@
+{
+  // Proof mod: the very first line of a new game (Balamb infirmary, Dr. Kadowaki).
+  // Index numbers come from: dotnet run --project tools/GardenWars.Cli -- dump-field bghoke_2
+  // Keep "\n" line breaks and the choice lines; {xx} are FF8 control codes.
+  "map": "bghoke_2",
+  "strings": {
+    "2": "Dr. Kadowaki\n“Welcome to Garden Wars, cadet.\n How are you feeling?”\n(Ok, I guess)\n(My forehead hurts)"
+  }
+}
