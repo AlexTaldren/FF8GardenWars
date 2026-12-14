@@ -26,9 +26,10 @@ with
     PSHI_L 0
     POPM_B 761
 
-    ; --- specialization: choice lines 2..4 -> VAR 762 = 1 gunblade, 2 martial arts, 3 marksman
+    ; --- specialization, in two steps (one window can't hold every track).
+    ; Step 1, path: choice lines 2..4 -> TEMP 1 (2 melee, 3 ranged, 4 magic)
     PSHN_L 0
-    PSHN_L $enroll_spec
+    PSHN_L $enroll_path
     PSHN_L 2
     PSHN_L 4
     PSHN_L 2
@@ -37,8 +38,48 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
+    POPI_L 1
+
+    ; Step 2, track -> VAR 762 (ids are stable, see docs/variables.md):
+    ; 1 Gunblade, 2 Martial arts, 3 Marksman, 4 Sorcery, 5 Field medic, 6 Blue mage
+    PSHI_L 1
+    PSHN_L 2
+    CAL 6          ; EQ
+    JPF @gw_not_melee
+    PSHN_L 0
+    PSHN_L $enroll_melee
+    PSHN_L 2
+    PSHN_L 3
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
     PSHN_L 1
-    CAL 1          ; SUB
+    CAL 1          ; SUB: lines 2..3 -> 1..2
+    JMP @gw_track_done
+@gw_not_melee:
+    PSHI_L 1
+    PSHN_L 3
+    CAL 6          ; EQ
+    JPF @gw_magic
+    PSHN_L 3       ; ranged has one track for now: Marksman
+    JMP @gw_track_done
+@gw_magic:
+    PSHN_L 0
+    PSHN_L $enroll_magic
+    PSHN_L 2
+    PSHN_L 4
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    PSHN_L 2
+    CAL 0          ; ADD: lines 2..4 -> 4..6
+@gw_track_done:
     POPM_B 762
 
     ; --- Garden = Balamb (1), enrolled flag
