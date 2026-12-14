@@ -1,0 +1,26 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+
+# Build output (contains data derived from the player's own game files: never commit)
+build/
+
+# Never commit original or extracted game data
+*.fs
+*.fi
+*.fl
+*.msd
+*.jsm
+*.iroj
+extracted/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
