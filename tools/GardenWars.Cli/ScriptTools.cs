@@ -23,6 +23,48 @@ static class ScriptTools
     }
 
     /// <summary>
+    /// Lists which save variables (PSHM_*/POPM_*/PSHSM_* addresses) any field script uses,
+    /// so we can pick unused ones for Garden Wars state.
+    /// </summary>
+    public static int VarUsage(string langDir)
+    {
+        var field = Ff8Archive.OpenFromDisk(Path.Combine(langDir, "field"));
+        var used = new Dictionary<int, HashSet<string>>(); // address -> maps
+        var widths = new Dictionary<int, int>();
+        foreach (var e in field.Entries.Where(e => e.Path.EndsWith(".fs", StringComparison.OrdinalIgnoreCase)))
+        {
+            string name = Path.GetFileNameWithoutExtension(e.Path);
+            var map = FieldMap.Open(field, name);
+            var raw = map.TryRead("jsm");
+            if (raw is null) continue;
+            foreach (var op in JsmFile.Parse(raw).Ops)
+            {
+                if (!op.HasParam) continue;
+                string n = JsmOpcodes.NameOf(op.Key);
+                int width = n.EndsWith("_B") ? 1 : n.EndsWith("_W") ? 2 : n.EndsWith("_L") ? 4 : 0;
+                if (width == 0 || !(n.StartsWith("PSHM") || n.StartsWith("POPM") || n.StartsWith("PSHSM"))) continue;
+                for (int b = 0; b < width; b++)
+                {
+                    int addr = op.Param + b;
+                    if (!used.TryGetValue(addr, out var set)) used[addr] = set = new();
+                    set.Add(name);
+                }
+            }
+        }
+        // Report used ranges and free gaps in 0..1023 (the persistent block).
+        Console.WriteLine("Free byte ranges in 0..1023 (not read or written by any field script):");
+        int? start = null;
+        for (int a = 0; a <= 1024; a++)
+        {
+            bool free = a < 1024 && !used.ContainsKey(a);
+            if (free && start is null) start = a;
+            if (!free && start is not null) { Console.WriteLine($"  {start}-{a - 1}  ({a - start} bytes)"); start = null; }
+        }
+        Console.WriteLine($"Addresses >= 1024 used by {used.Keys.Count(k => k >= 1024)} distinct bytes (field-local temporaries).");
+        return 0;
+    }
+
+    /// <summary>
     /// Checks every field map: the .jsm re-serializes byte for byte, and every script
     /// survives disassemble → assemble unchanged.
     /// </summary>

@@ -63,6 +63,22 @@ dotnet test
    and `{xx}` / `{xxyy}` are FF8 control codes (e.g. `{0330}` = Squall's name, `{01}` = next page).
 3. `build-mod --deploy`, then launch from Junction VIII.
 
+To add **new** lines (for new scenes or choices), put them under `"add"` with a name.
+They are appended after the game's own lines, and scripts use them as `$name`:
+
+```json
+"add": { "enroll_done": "Dr. Aldane\n“Welcome to Balamb Garden, {0330}.”" }
+```
+```
+    PSHN_L 0
+    PSHN_L $enroll_done
+    PSHN_L 16
+    PSHN_L 35
+    AMESW
+```
+
+Garden Wars' own save variables are listed in [docs/variables.md](docs/variables.md).
+
 ## Changing field scripts
 
 Field scripts (`.jsm`) drive every scene: who walks where, which line shows, choices,

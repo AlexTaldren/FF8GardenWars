@@ -1,0 +1,55 @@
+; Cadet Day One: the enrollment desk.
+; Right after the naming screen, Dr. Aldane finishes the enrollment forms:
+; hometown (origin) and training track (specialization). Choices are stored in
+; Garden Wars save variables (see docs/variables.md).
+;
+; AASK takes 8 values: window, message, first choice line, last choice line,
+; default line, cancel line, x, y. The chosen line number comes back in TEMP 0.
+script kadowaki::engi
+find
+    PSHN_L 0
+    MENUNAME
+with
+    PSHN_L 0
+    MENUNAME
+
+    ; --- origin town: choice lines 1..7 -> VAR 761 = 1..7
+    PSHN_L 0
+    PSHN_L $enroll_origin
+    PSHN_L 1
+    PSHN_L 7
+    PSHN_L 1
+    PSHN_L 1
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    POPM_B 761
+
+    ; --- specialization: choice lines 2..4 -> VAR 762 = 1 gunblade, 2 martial arts, 3 marksman
+    PSHN_L 0
+    PSHN_L $enroll_spec
+    PSHN_L 2
+    PSHN_L 4
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    PSHN_L 1
+    CAL 1          ; SUB
+    POPM_B 762
+
+    ; --- Garden = Balamb (1), enrolled flag
+    PSHN_L 1
+    POPM_B 763
+    PSHN_L 1
+    POPM_B 760
+
+    PSHN_L 0
+    PSHN_L $enroll_done
+    PSHN_L 16
+    PSHN_L 35
+    AMESW
+end

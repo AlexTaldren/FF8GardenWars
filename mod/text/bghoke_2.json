@@ -26,5 +26,14 @@
     "16": "Dr. Aldane\n“Just rest until\n Instructor Vey gets here.”",
     "17": "Instructor Vey\n“So you're the one who fainted\n in my enrollment line!”",
     "18": "Instructor Vey\n“Come on, let's go.\n Enrollment closes at noon.”"
+  },
+  // New lines for the enrollment desk (scripts refer to them as $name; see mod/scripts/bghoke_2.gws).
+  // Choice windows: the script names which line numbers are the choices, so keep the layout.
+  "add": {
+    // lines 1-7 are the choices (origin id = line number)
+    "enroll_origin": "“Hometown, for the forms?”\nBalamb\nTimber\nDollet\nDeling City\nWinhill\nTrabia\nFisherman's Horizon",
+    // lines 2-4 are the choices (specialization id = line number - 1)
+    "enroll_spec": "Dr. Aldane\n“And your training track?”\nGunblade\nMartial arts\nMarksman",
+    "enroll_done": "Dr. Aldane\n“That's the paperwork done.\n Welcome to Balamb Garden, {0330}.”"
   }
 }

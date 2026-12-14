@@ -80,7 +80,7 @@ public sealed class ScriptPatch
     }
 
     /// <summary>Applies all edits to the script file.</summary>
-    public void Apply(JsmFile jsm, string[] scriptNames)
+    public void Apply(JsmFile jsm, string[] scriptNames, IReadOnlyDictionary<string, int>? textSymbols = null)
     {
         foreach (var edit in Edits)
         {
@@ -88,7 +88,7 @@ public sealed class ScriptPatch
             List<JsmOp> newBody;
             if (edit is ReplaceBody rb)
             {
-                newBody = JsmAssembler.Assemble(string.Join('\n', rb.Body));
+                newBody = JsmAssembler.Assemble(string.Join('\n', rb.Body), textSymbols);
             }
             else
             {
@@ -107,7 +107,7 @@ public sealed class ScriptPatch
                     throw new InvalidDataException($"{edit.Script}: find block matched {matches} times (needs exactly 1).");
                 lines.RemoveRange(at, fr.Find.Count);
                 lines.InsertRange(at, fr.With);
-                newBody = JsmAssembler.Assemble(string.Join('\n', lines));
+                newBody = JsmAssembler.Assemble(string.Join('\n', lines), textSymbols);
             }
 
             if (newBody.Count == 0 || newBody[0].Key != JsmOpcodes.LBL)

@@ -64,6 +64,14 @@ public class ScriptTests
     }
 
     [Fact]
+    public void Text_symbols_resolve_to_added_line_numbers()
+    {
+        var ops = JsmAssembler.Assemble("PSHN_L $greeting\nAMESW", new Dictionary<string, int> { ["greeting"] = 70 });
+        Assert.Equal(70, ops[0].Param);
+        Assert.Throws<FormatException>(() => JsmAssembler.Assemble("PSHN_L $missing"));
+    }
+
+    [Fact]
     public void Find_must_match_exactly_once()
     {
         var jsm = JsmFile.Parse(TinyJsm());

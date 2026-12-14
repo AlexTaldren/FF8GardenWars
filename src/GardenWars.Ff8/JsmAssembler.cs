@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 
 namespace GardenWars.Ff8;
 
@@ -6,6 +6,8 @@ namespace GardenWars.Ff8;
 /// Text form of field scripts. One instruction per line: "MNEMONIC [param]".
 /// JMP/JPF targets are written as labels ("JPF @L3" ... "@L3:") so code can be inserted
 /// without recomputing offsets. Comments start with ';'.
+/// A parameter written as "$name" is the index of a dialogue line the mod added
+/// (see the "add" section of mod/text/&lt;map&gt;.json).
 /// </summary>
 public static class JsmAssembler
 {
@@ -38,7 +40,7 @@ public static class JsmAssembler
         return sb.ToString();
     }
 
-    public static List<JsmOp> Assemble(string text)
+    public static List<JsmOp> Assemble(string text, IReadOnlyDictionary<string, int>? symbols = null)
     {
         var lines = text.Split('\n')
             .Select(l => { int c = l.IndexOf(';'); return (c >= 0 ? l[..c] : l).Trim(); })
@@ -70,6 +72,12 @@ public static class JsmAssembler
                 {
                     if (!labels.TryGetValue(p, out int target)) throw new FormatException($"Unknown label '{p}'.");
                     param = target - ops.Count;
+                }
+                else if (p.StartsWith('$'))
+                {
+                    if (symbols is null || !symbols.TryGetValue(p[1..], out int v))
+                        throw new FormatException($"Unknown text symbol '{p}'.");
+                    param = v;
                 }
                 else param = p.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
                     ? Convert.ToInt32(p[2..], 16) : int.Parse(p);

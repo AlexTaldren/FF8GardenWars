@@ -52,6 +52,27 @@ try
             Console.Write(ScriptTools.Dump(FieldMap.Open(langDir, argList[1])));
             return 0;
 
+        case "list-mapdata":
+            {
+                var fa = Ff8Archive.OpenFromDisk(Path.Combine(langDir, "field"));
+                var md = fa.OpenNested(@"C:\ff8\Data\eng\FIELD\mapdata");
+                var names = System.Text.Encoding.ASCII.GetString(md.Read("maplist"))
+                    .Split('\n').Select(s => s.Trim()).ToArray();
+                for (int i = 0; i < names.Length; i++) if (names[i].Length > 0) Console.WriteLine($"{i}\t{names[i]}");
+                return 0;
+            }
+
+        case "var-usage":
+            return ScriptTools.VarUsage(langDir);
+
+        case "dump-jsm" when argList.Count >= 2:
+            {
+                var j = JsmFile.Parse(File.ReadAllBytes(argList[1]));
+                for (int s = 0; s < j.ScriptCount; s++)
+                    Console.Write($"script #{s}\n{JsmAssembler.Disassemble(j.GetScript(s))}end\n");
+                return 0;
+            }
+
         case "verify-scripts":
             return ScriptTools.VerifyAll(langDir);
 
@@ -89,23 +110,33 @@ static int BuildMod(string langDir, string? libraryOpt, bool deploy)
 
     // 2. Text patches: vanilla .msd from the player's own install + our replacements.
     string patchDir = Path.Combine(repo, "mod", "text");
+    var textSymbols = new Dictionary<string, Dictionary<string, int>>(StringComparer.OrdinalIgnoreCase);
     var jsonOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip };
     foreach (var patchFile in Directory.EnumerateFiles(patchDir, "*.json"))
     {
         var patch = JsonSerializer.Deserialize<FieldTextPatch>(File.ReadAllText(patchFile), jsonOpts)
             ?? throw new InvalidDataException($"Empty patch: {patchFile}");
         var field = FieldText.Load(langDir, patch.Map);
-        foreach (var (key, text) in patch.Strings)
+        foreach (var (key, text) in patch.Strings ?? new())
         {
             int index = int.Parse(key);
             if (index < 0 || index >= field.Msd.Count)
                 throw new InvalidDataException($"{patch.Map}: string {index} out of range (0..{field.Msd.Count - 1}).");
             field.Msd.SetText(index, text);
         }
+        // New lines go after the game's own, so existing string numbers never move.
+        var symbols = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (name, text) in patch.Add ?? new())
+        {
+            symbols[name] = field.Msd.Count;
+            field.Msd.RawStrings.Add(Ff8Text.Encode(text));
+        }
+        textSymbols[patch.Map] = symbols;
+
         string dest = Path.Combine(outDir, field.ModRelativePath);
         Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
         File.WriteAllBytes(dest, field.Msd.ToBytes());
-        Console.WriteLine($"patched {patch.Map}: {patch.Strings.Count} string(s) -> {field.ModRelativePath}");
+        Console.WriteLine($"patched {patch.Map}: {patch.Strings?.Count ?? 0} changed, {symbols.Count} added string(s) -> {field.ModRelativePath}");
     }
 
     // 3. Script patches: vanilla .jsm from the player's own install + our edits.
@@ -118,7 +149,7 @@ static int BuildMod(string langDir, string? libraryOpt, bool deploy)
             var map = FieldMap.Open(langDir, mapName);
             var jsm = map.ReadJsm();
             var patch = ScriptPatch.Parse(File.ReadAllText(patchFile));
-            try { patch.Apply(jsm, map.ScriptNames(jsm)); }
+            try { patch.Apply(jsm, map.ScriptNames(jsm), textSymbols.GetValueOrDefault(mapName)); }
             catch (Exception ex) { throw new InvalidDataException($"{Path.GetFileName(patchFile)}: {ex.Message}", ex); }
             string dest = Path.Combine(outDir, map.ModRelativePath("jsm"));
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
@@ -175,4 +206,4 @@ static void PrintUsage() => Console.WriteLine("""
            gw build-mod [--deploy] [--game <dir>] [--library <dir>]
     """);
 
-sealed record FieldTextPatch(string Map, Dictionary<string, string> Strings);
+sealed record FieldTextPatch(string Map, Dictionary<string, string>? Strings, Dictionary<string, string>? Add);
