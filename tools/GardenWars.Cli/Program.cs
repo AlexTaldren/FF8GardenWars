@@ -5,6 +5,8 @@ using GardenWars.Ff8;
 // Garden Wars build tool.
 //   dump-field <map>            print a field map's dialogue strings with their index
 //   dump-msd <file.msd>         print the strings of a loose .msd file (e.g. a built one)
+//   dump-script <map>           print a field map's scripts as editable text
+//   verify-scripts              check that every map's scripts round-trip exactly
 //   build-mod [--deploy]        build the Junction VIII mod folder from mod/ sources
 // Options: --game <FF8 install dir>  --library <Junction VIII library dir>
 // The original game files are only ever read, never written.
@@ -45,6 +47,13 @@ try
             for (int i = 0; i < m.Count; i++)
                 Console.WriteLine($"[{i}] {m.GetText(i).Replace("\n", "\n    ")}");
             return 0;
+
+        case "dump-script" when argList.Count >= 2:
+            Console.Write(ScriptTools.Dump(FieldMap.Open(langDir, argList[1])));
+            return 0;
+
+        case "verify-scripts":
+            return ScriptTools.VerifyAll(langDir);
 
         case "build-mod":
             return BuildMod(langDir, libraryOpt, deploy);
@@ -99,6 +108,25 @@ static int BuildMod(string langDir, string? libraryOpt, bool deploy)
         Console.WriteLine($"patched {patch.Map}: {patch.Strings.Count} string(s) -> {field.ModRelativePath}");
     }
 
+    // 3. Script patches: vanilla .jsm from the player's own install + our edits.
+    string scriptDir = Path.Combine(repo, "mod", "scripts");
+    if (Directory.Exists(scriptDir))
+    {
+        foreach (var patchFile in Directory.EnumerateFiles(scriptDir, "*.gws"))
+        {
+            string mapName = Path.GetFileNameWithoutExtension(patchFile);
+            var map = FieldMap.Open(langDir, mapName);
+            var jsm = map.ReadJsm();
+            var patch = ScriptPatch.Parse(File.ReadAllText(patchFile));
+            try { patch.Apply(jsm, map.ScriptNames(jsm)); }
+            catch (Exception ex) { throw new InvalidDataException($"{Path.GetFileName(patchFile)}: {ex.Message}", ex); }
+            string dest = Path.Combine(outDir, map.ModRelativePath("jsm"));
+            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+            File.WriteAllBytes(dest, jsm.ToBytes());
+            Console.WriteLine($"patched {mapName}: {patch.Edits.Count} script edit(s) -> {map.ModRelativePath("jsm")}");
+        }
+    }
+
     Console.WriteLine($"built  {outDir}");
 
     if (deploy)
@@ -142,6 +170,8 @@ static void CopyDir(string from, string to)
 static void PrintUsage() => Console.WriteLine("""
     usage: gw dump-field <map> [--game <dir>]
            gw dump-msd <file.msd>
+           gw dump-script <map> [--game <dir>]
+           gw verify-scripts [--game <dir>]
            gw build-mod [--deploy] [--game <dir>] [--library <dir>]
     """);
 

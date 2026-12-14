@@ -22,11 +22,12 @@ First milestone: **Cadet Day One** at Balamb.
 | Path | What it is |
 |---|---|
 | `src/GardenWars.Core` | War simulation engine (factions, Gardens, regions, daily tick) |
-| `src/GardenWars.Ff8` | FF8 file formats: `.fs/.fi/.fl` archives, LZSS, field text (`.msd`) |
+| `src/GardenWars.Ff8` | FF8 file formats: `.fs/.fi/.fl` archives, LZSS, field text (`.msd`), field scripts (`.jsm`) |
 | `tools/GardenWars.Cli` | Build tool: dumps game text, builds and deploys the Junction VIII mod |
 | `tests/GardenWars.Tests` | Unit tests (the real-data test runs only where the game is installed) |
 | `mod/GardenWars/` | Static Junction VIII package files (`mod.xml`, later art/previews) |
 | `mod/text/*.json` | Text patches: map name + string index → new text |
+| `mod/scripts/*.gws` | Field script patches (find/replace on the text form of a map's scripts) |
 | `build/` | Generated mod package (git-ignored) |
 
 ## Setup (Windows)
@@ -61,6 +62,31 @@ dotnet test
    `\n` is a line break, a leading space on a line matches the game's indentation,
    and `{xx}` / `{xxyy}` are FF8 control codes (e.g. `{0330}` = Squall's name, `{01}` = next page).
 3. `build-mod --deploy`, then launch from Junction VIII.
+
+## Changing field scripts
+
+Field scripts (`.jsm`) drive every scene: who walks where, which line shows, choices,
+battles, map jumps. We ship *patches* to them, never whole game scripts.
+
+1. Read a map's scripts: `dump-script <map>` (one `script Entity::method ... end` block each;
+   jumps are shown as `@L0` labels so you can insert code freely).
+2. Write `mod/scripts/<map>.gws`:
+   ```
+   ; skip the opening movie
+   script dic::defalut
+   find
+       PSHN_L 30
+       PSHN_L 1
+       MOVIEREADY
+       MOVIE
+       MAPFADEOFF
+       MOVIESYNC
+   with
+   end
+   ```
+   `find` must match exactly one place in that script; `with` is what goes there (empty = delete).
+   A `body` block instead of `find`/`with` replaces the whole script with your own code.
+3. `build-mod --deploy`. `verify-scripts` checks that every map in the game round-trips exactly.
 
 ## Testing in game
 

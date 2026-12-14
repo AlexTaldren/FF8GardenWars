@@ -1,9 +1,30 @@
 {
-  // Proof mod: the very first line of a new game (Balamb infirmary, Dr. Kadowaki).
+  // Cadet Day One, scene 1: the new cadet wakes in the Balamb infirmary after fainting
+  // in the enrollment line. The doctor and the instructor are new characters who reuse
+  // the base game's models (Kadowaki's and Quistis's).
   // Index numbers come from: dotnet run --project tools/GardenWars.Cli -- dump-field bghoke_2
-  // Keep "\n" line breaks and the choice lines; {xx} are FF8 control codes.
+  // Keep "\n" line breaks and the choice lines; {xx} are FF8 control codes ({0330} = the player's name).
+  // Strings 2-18 are the opening scene; the scene's script and choices are unchanged.
   "map": "bghoke_2",
   "strings": {
-    "2": "Dr. Kadowaki\n“Welcome to Garden Wars, cadet.\n How are you feeling?”\n(Ok, I guess)\n(My forehead hurts)"
+    // The question must stay on ONE line: the script's choice prompt (AASK) expects the
+    // two answers on lines 2 and 3 of this window (line 0 is the speaker's name).
+    "2": "Dr. Aldane\n“You fainted in line. How do you feel?”\n(Fine. Just nerves.)\n(My head is spinning)",
+    "3": "“......Fine.”",
+    "4": "Dr. Aldane\n“Eat breakfast next time, you hear?”",
+    "5": "“...My head is spinning.”",
+    "6": "Dr. Aldane\n“That'll be the ferry. The crossing\n gets to every new cadet.”",
+    "7": "Dr. Aldane\n“Looks like your eyes are focusing.”{01}“The enrollment forms need a name.\n Say yours for me.”",
+    "8": "Dr. Aldane\n“Let's see, your intake instructor is...”",
+    "9": "Dr. Aldane\n“Instructor Vey!\n I'll call her now.  Just wait here a minute.”",
+    "10": "Dr. Aldane\n“Vey?\n Your new cadet is awake.”{01}“Yes, yes...”{01}“Nothing serious. Nerves and\n an empty stomach.”{01}“......Right.\n Come and collect them.”",
+    "11": "Dr. Aldane\n“First day at Balamb and you end up\n in my office. Pace yourself, cadet.”",
+    "12": "{0330}\n“Everyone in line was talking\n about the war.”",
+    "13": "Dr. Aldane\n“Talk is cheap in this Garden.\n Contracts are what pay.”{01}“Learn first. Worry later.”",
+    "14": "{0330}\n“I came here to fight.”",
+    "15": "Dr. Aldane\n“They all say that. The good ones\n live long enough to mean it.”",
+    "16": "Dr. Aldane\n“Just rest until\n Instructor Vey gets here.”",
+    "17": "Instructor Vey\n“So you're the one who fainted\n in my enrollment line!”",
+    "18": "Instructor Vey\n“Come on, let's go.\n Enrollment closes at noon.”"
   }
 }

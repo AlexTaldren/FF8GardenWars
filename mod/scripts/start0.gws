@@ -1,0 +1,13 @@
+; New game boot map. Vanilla plays the opening FMV (the duel from the original story)
+; and then jumps to the infirmary (field 180, bghoke_2).
+; Garden Wars is set a generation later, so we skip that FMV and go straight to Balamb.
+script dic::defalut
+find
+    PSHN_L 30
+    PSHN_L 1
+    MOVIEREADY
+    MOVIE
+    MAPFADEOFF
+    MOVIESYNC
+with
+end
