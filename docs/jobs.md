@@ -29,10 +29,22 @@ Because a slot can only be in the party once, two jobs on the same slot can't be
 | 16 | Specialist | Beastmaster | Rinoa | Combine (Angelo) | Rinoa and Angelo |
 | 17 | Specialist | Bard | Selphie | Slot | Selphie's music; classic Bard |
 
+## Playing on the slot
+
+At enrollment the job slot is stored in `VAR 764`. If it is not Squall, that character is
+made available (ADDMEMBER) and becomes the only party member (SETPARTY slot, 255, 255).
+Squall stays a member, just out of the party. The field avatar does not change: every map
+sets up its own Squall entity as the player, so the cadet still walks around on Squall's
+model. Battles and menus use the party, so they show the slot character.
+
+The original story only adds and removes Quistis around the Fire Cavern (ADDPARTY 3 /
+SUBPARTY 3), which leaves the cadet alone. Later story scenes reset the party to Squall
+and will need patching as Garden Wars reaches them.
+
 ## Starter kits
 
-Given at enrollment by `mod/scripts/bghoke_2.gws` (ADDMAGIC to character 0, ADDITEM).
-Until the cadet plays on their job's own slot, everything goes to character 0 (the Squall slot).
+Given at enrollment by `mod/scripts/bghoke_2.gws`. Magic goes to the job slot character
+(`VAR 764`), items to the shared inventory.
 
 | Id | Job | Magic | Items |
 |---|---|---|---|
@@ -67,4 +79,6 @@ scripts) and job abilities. Both need the per-slot work below.
 - **Laguna, Kiros and Ward**: their own models and limit breaks (Desperado, Blood Pain,
   Massive Anchor) would suit Machine gunner, Dual blades and Heavy weapons better. Whether
   a cadet can use them full-time is unknown. For now those jobs sit on the Irvine and Zell slots.
-- Starting kits per job are not built yet; today the job is stored but changes nothing.
+- **Names**: only Squall, Rinoa, Angelo, Boko and the GFs can be renamed in game (MENUNAME).
+  On any other slot the battle and menu name stays the original (Zell, Irvine and so on),
+  while dialogue uses the name typed at enrollment.

@@ -3,7 +3,7 @@
   <ID>06fdddcc-9b42-4f4a-a8e1-f1042908e1a2</ID>
   <Name>Garden Wars</Name>
   <Author>AlexTaldren</Author>
-  <Version>0.03</Version>
+  <Version>0.04</Version>
   <ReleaseDate>2026-12-14</ReleaseDate>
   <Category>Gameplay</Category>
   <GameLanguage>EN</GameLanguage>
@@ -12,6 +12,7 @@ Garden Wars: a total-conversion campaign set long after FF8.
 Cadet Day One (in progress): a new game skips the original opening movie and starts with the new cadet waking in the Balamb infirmary, enrolling, and attending their first class.
   </Description>
   <ReleaseNotes>
+0.04: 17 jobs, starter kits, and the cadet plays on their job's party slot.
 0.03: Enrollment desk (hometown, training track), walk to class and first class rewritten.
 0.02: Skip opening FMV; infirmary scene rewritten as enrollment day.
 0.01: Proof-of-pipeline text change (bghoke_2).

@@ -136,14 +136,111 @@ with
 @gw_job_done:
     POPM_B 762
 
+    ; --- job slot (VAR 764): the party character the job is built on (docs/jobs.md).
+    ; Jobs are grouped by slot, so walk the id ranges upward: id <= last id -> slot.
+    ; Characters: 0 Squall, 1 Zell, 2 Irvine, 3 Quistis, 4 Rinoa, 5 Selphie, 6 Seifer, 7 Edea.
+    PSHM_B 762
+    PSHN_L 1
+    CAL 10         ; LE
+    JPF @gw_slot_not_1
+    PSHN_L 0
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_1:
+    PSHM_B 762
+    PSHN_L 4
+    CAL 10         ; LE
+    JPF @gw_slot_not_2
+    PSHN_L 1
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_2:
+    PSHM_B 762
+    PSHN_L 6
+    CAL 10         ; LE
+    JPF @gw_slot_not_3
+    PSHN_L 6
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_3:
+    PSHM_B 762
+    PSHN_L 9
+    CAL 10         ; LE
+    JPF @gw_slot_not_4
+    PSHN_L 2
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_4:
+    PSHM_B 762
+    PSHN_L 10
+    CAL 10         ; LE
+    JPF @gw_slot_not_5
+    PSHN_L 4
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_5:
+    PSHM_B 762
+    PSHN_L 11
+    CAL 10         ; LE
+    JPF @gw_slot_not_6
+    PSHN_L 5
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_6:
+    PSHM_B 762
+    PSHN_L 13
+    CAL 10         ; LE
+    JPF @gw_slot_not_7
+    PSHN_L 7
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_7:
+    PSHM_B 762
+    PSHN_L 15
+    CAL 10         ; LE
+    JPF @gw_slot_not_8
+    PSHN_L 3
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_8:
+    PSHM_B 762
+    PSHN_L 16
+    CAL 10         ; LE
+    JPF @gw_slot_not_9
+    PSHN_L 4
+    POPM_B 764
+    JMP @gw_slot_done
+@gw_slot_not_9:
+    PSHN_L 5       ; 17 Bard
+    POPM_B 764
+@gw_slot_done:
+
+    ; --- play on the job's slot: make that character available and the only party
+    ; member. The field avatar stays the Squall entity each map sets up; battles and
+    ; menus use the party. Squall stays a member (off the party) as a fallback.
+    ; Done before the kit so the magic lands on a character who has joined.
+    PSHM_B 764
+    PSHN_L 0
+    CAL 6          ; EQ
+    JPF @gw_party_move
+    JMP @gw_party_done
+@gw_party_move:
+    PSHM_B 764
+    ADDMEMBER
+    PSHM_B 764
+    PSHN_L 255
+    PSHN_L 255
+    SETPARTY
+@gw_party_done:
+
     ; --- starter kit by job (VAR 762). ADDMAGIC: character, magic id, amount.
-    ; ADDITEM: amount, item id. The cadet is character 0 until job slots are wired up.
+    ; ADDITEM: amount, item id. Magic goes to the job slot character (VAR 764).
     ; Kit table: docs/jobs.md. Magic and item ids: FF8 Modding Wiki lists.
     PSHM_B 762
     PSHN_L 1
     CAL 6          ; EQ
     JPF @gw_kit_not_1
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 1
     PSHN_L 10
     ADDMAGIC
@@ -156,7 +253,7 @@ with
     PSHN_L 2
     CAL 6          ; EQ
     JPF @gw_kit_not_2
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 29
     PSHN_L 5
     ADDMAGIC
@@ -169,7 +266,7 @@ with
     PSHN_L 3
     CAL 6          ; EQ
     JPF @gw_kit_not_3
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 35
     PSHN_L 3
     ADDMAGIC
@@ -182,11 +279,11 @@ with
     PSHN_L 4
     CAL 6          ; EQ
     JPF @gw_kit_not_4
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 38
     PSHN_L 10
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 40
     PSHN_L 5
     ADDMAGIC
@@ -202,11 +299,11 @@ with
     PSHN_L 5
     CAL 6          ; EQ
     JPF @gw_kit_not_5
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 21
     PSHN_L 10
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 29
     PSHN_L 5
     ADDMAGIC
@@ -219,11 +316,11 @@ with
     PSHN_L 6
     CAL 6          ; EQ
     JPF @gw_kit_not_6
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 44
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 12
     PSHN_L 5
     ADDMAGIC
@@ -236,7 +333,7 @@ with
     PSHN_L 7
     CAL 6          ; EQ
     JPF @gw_kit_not_7
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 38
     PSHN_L 5
     ADDMAGIC
@@ -252,7 +349,7 @@ with
     PSHN_L 8
     CAL 6          ; EQ
     JPF @gw_kit_not_8
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 36
     PSHN_L 5
     ADDMAGIC
@@ -283,15 +380,15 @@ with
     PSHN_L 10
     CAL 6          ; EQ
     JPF @gw_kit_not_10
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 1
     PSHN_L 15
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 4
     PSHN_L 15
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 7
     PSHN_L 15
     ADDMAGIC
@@ -301,15 +398,15 @@ with
     PSHN_L 11
     CAL 6          ; EQ
     JPF @gw_kit_not_11
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 21
     PSHN_L 20
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 27
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 29
     PSHN_L 5
     ADDMAGIC
@@ -322,15 +419,15 @@ with
     PSHN_L 12
     CAL 6          ; EQ
     JPF @gw_kit_not_12
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 12
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 36
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 40
     PSHN_L 10
     ADDMAGIC
@@ -340,11 +437,11 @@ with
     PSHN_L 13
     CAL 6          ; EQ
     JPF @gw_kit_not_13
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 50
     PSHN_L 10
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 21
     PSHN_L 5
     ADDMAGIC
@@ -357,11 +454,11 @@ with
     PSHN_L 14
     CAL 6          ; EQ
     JPF @gw_kit_not_14
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 50
     PSHN_L 10
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 38
     PSHN_L 5
     ADDMAGIC
@@ -374,11 +471,11 @@ with
     PSHN_L 15
     CAL 6          ; EQ
     JPF @gw_kit_not_15
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 1
     PSHN_L 8
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 21
     PSHN_L 8
     ADDMAGIC
@@ -391,11 +488,11 @@ with
     PSHN_L 16
     CAL 6          ; EQ
     JPF @gw_kit_not_16
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 50
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 29
     PSHN_L 5
     ADDMAGIC
@@ -408,11 +505,11 @@ with
     PSHN_L 17
     CAL 6          ; EQ
     JPF @gw_kit_not_17
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 30
     PSHN_L 5
     ADDMAGIC
-    PSHN_L 0
+    PSHM_B 764
     PSHN_L 41
     PSHN_L 5
     ADDMAGIC

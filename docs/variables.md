@@ -20,5 +20,6 @@ The largest free range is 753–1023. Garden Wars uses 760 upward.
 | 761 | byte | Origin town | 1 Balamb, 2 Timber, 3 Dollet, 4 Deling City, 5 Winhill, 6 Trabia, 7 Fisherman's Horizon |
 | 762 | byte | Job (training track) | 1–17, see [jobs.md](jobs.md) |
 | 763 | byte | Garden | 1 Balamb (2 Galbadia, 3 Trabia later) |
-| 764–799 | | Reserved for cadet state (rank, affinity, week) | |
+| 764 | byte | Job slot | Party character the job plays on: 0 Squall, 1 Zell, 2 Irvine, 3 Quistis, 4 Rinoa, 5 Selphie, 6 Seifer, 7 Edea |
+| 765–799 | | Reserved for cadet state (rank, affinity, week) | |
 | 800–899 | | Reserved for the war-state table written by the War Room app | |
