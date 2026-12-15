@@ -32,12 +32,14 @@
   "add": {
     // lines 1-7 are the choices (origin id = line number)
     "enroll_origin": "“Hometown, for the forms?”\nBalamb\nTimber\nDollet\nDeling City\nWinhill\nTrabia\nFisherman's Horizon",
-    // Training track, step 1 (path): lines 2-4 are the choices
-    "enroll_path": "Dr. Aldane\n“Which path are you training for?”\nMelee\nRanged\nMagic",
-    // Step 2, melee: lines 2-3
-    "enroll_melee": "Dr. Aldane\n“Which melee track?”\nGunblade\nMartial arts",
-    // Step 2, magic: lines 2-4
-    "enroll_magic": "Dr. Aldane\n“Which magic track?”\nSorcery\nField medic\nBlue magic",
+    // Job, step 1 (path): lines 2-6 are the choices. Order must match mod/scripts/bghoke_2.gws.
+    "enroll_path": "Dr. Aldane\n“Which path are you training for?”\nMelee\nKnight\nRanged\nMagic\nSpecialist",
+    // Step 2: lines 2.. are the jobs, in job-id order (see docs/jobs.md)
+    "enroll_melee": "Dr. Aldane\n“Which melee track?”\nGunblade specialist\nPugilist\nDual blades\nThief",
+    "enroll_knight": "Dr. Aldane\n“Which knightly order?”\nPaladin\nDark knight",
+    "enroll_ranged": "Dr. Aldane\n“Which ranged track?”\nSniper\nMachine gunner\nHeavy weapons",
+    "enroll_magic": "Dr. Aldane\n“Which school of magic?”\nBlack mage\nWhite mage\nSorcerer\nSummoner",
+    "enroll_special": "Dr. Aldane\n“Which specialist track?”\nBlue mage\nRed mage\nBeastmaster\nBard",
     "enroll_done": "Dr. Aldane\n“That's the paperwork done.\n Welcome to Balamb Garden, {0330}.”"
   }
 }

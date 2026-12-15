@@ -26,12 +26,12 @@ with
     PSHI_L 0
     POPM_B 761
 
-    ; --- specialization, in two steps (one window can't hold every track).
-    ; Step 1, path: choice lines 2..4 -> TEMP 1 (2 melee, 3 ranged, 4 magic)
+    ; --- job (training track), in two steps; one window can't hold every job.
+    ; Step 1, path: choice lines 2..6 -> TEMP 1 (2 Melee, 3 Knight, 4 Ranged, 5 Magic, 6 Specialist)
     PSHN_L 0
     PSHN_L $enroll_path
     PSHN_L 2
-    PSHN_L 4
+    PSHN_L 6
     PSHN_L 2
     PSHN_L 2
     PSHN_L 16
@@ -40,14 +40,32 @@ with
     PSHI_L 0
     POPI_L 1
 
-    ; Step 2, track -> VAR 762 (ids are stable, see docs/variables.md):
-    ; 1 Gunblade, 2 Martial arts, 3 Marksman, 4 Sorcery, 5 Field medic, 6 Blue mage
+    ; Step 2, job -> VAR 762. Job id = first id of the path + (chosen line - 2).
+    ; Ids are listed in docs/jobs.md and must not change once released.
     PSHI_L 1
     PSHN_L 2
     CAL 6          ; EQ
     JPF @gw_not_melee
     PSHN_L 0
     PSHN_L $enroll_melee
+    PSHN_L 2
+    PSHN_L 5
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    PSHN_L -1
+    CAL 0          ; ADD
+    JMP @gw_job_done
+@gw_not_melee:
+    PSHI_L 1
+    PSHN_L 3
+    CAL 6          ; EQ
+    JPF @gw_not_knight
+    PSHN_L 0
+    PSHN_L $enroll_knight
     PSHN_L 2
     PSHN_L 3
     PSHN_L 2
@@ -56,19 +74,16 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L 1
-    CAL 1          ; SUB: lines 2..3 -> 1..2
-    JMP @gw_track_done
-@gw_not_melee:
-    PSHI_L 1
     PSHN_L 3
+    CAL 0          ; ADD
+    JMP @gw_job_done
+@gw_not_knight:
+    PSHI_L 1
+    PSHN_L 4
     CAL 6          ; EQ
-    JPF @gw_magic
-    PSHN_L 3       ; ranged has one track for now: Marksman
-    JMP @gw_track_done
-@gw_magic:
+    JPF @gw_not_ranged
     PSHN_L 0
-    PSHN_L $enroll_magic
+    PSHN_L $enroll_ranged
     PSHN_L 2
     PSHN_L 4
     PSHN_L 2
@@ -77,9 +92,48 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
+    PSHN_L 5
+    CAL 0          ; ADD
+    JMP @gw_job_done
+@gw_not_ranged:
+    PSHI_L 1
+    PSHN_L 5
+    CAL 6          ; EQ
+    JPF @gw_not_magic
+    PSHN_L 0
+    PSHN_L $enroll_magic
     PSHN_L 2
-    CAL 0          ; ADD: lines 2..4 -> 4..6
-@gw_track_done:
+    PSHN_L 5
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    PSHN_L 8
+    CAL 0          ; ADD
+    JMP @gw_job_done
+@gw_not_magic:
+    PSHI_L 1
+    PSHN_L 6
+    CAL 6          ; EQ
+    JPF @gw_not_special
+    PSHN_L 0
+    PSHN_L $enroll_special
+    PSHN_L 2
+    PSHN_L 5
+    PSHN_L 2
+    PSHN_L 2
+    PSHN_L 16
+    PSHN_L 20
+    AASK
+    PSHI_L 0
+    PSHN_L 12
+    CAL 0          ; ADD
+    JMP @gw_job_done
+@gw_not_special:
+    PSHN_L 1       ; fallback: Gunblade specialist
+@gw_job_done:
     POPM_B 762
 
     ; --- Garden = Balamb (1), enrolled flag
