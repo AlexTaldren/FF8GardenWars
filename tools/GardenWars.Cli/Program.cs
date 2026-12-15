@@ -62,6 +62,30 @@ try
                 return 0;
             }
 
+        case "find-op" when argList.Count >= 2:
+            {
+                // Shows how the game itself calls an opcode: map, script, and the 6 instructions before it.
+                int key = JsmOpcodes.KeyOf(argList[1]);
+                int limit = argList.Count >= 3 ? int.Parse(argList[2]) : 8;
+                var fa = Ff8Archive.OpenFromDisk(Path.Combine(langDir, "field"));
+                foreach (var en in fa.Entries.Where(x => x.Path.EndsWith(".fs", StringComparison.OrdinalIgnoreCase)))
+                {
+                    var mp = FieldMap.Open(fa, Path.GetFileNameWithoutExtension(en.Path));
+                    var raw = mp.TryRead("jsm");
+                    if (raw is null) continue;
+                    var j = JsmFile.Parse(raw);
+                    var ops = j.Ops;
+                    for (int i = 0; i < ops.Count && limit > 0; i++)
+                    {
+                        if (ops[i].Key != key) continue;
+                        Console.WriteLine($"== {mp.Map} @{i}: " + string.Join(" | ", Enumerable.Range(Math.Max(0, i - 6), Math.Min(7, i + 1)).Select(k => ops[k].ToString())));
+                        limit--;
+                    }
+                    if (limit == 0) break;
+                }
+                return 0;
+            }
+
         case "var-usage":
             return ScriptTools.VarUsage(langDir);
 

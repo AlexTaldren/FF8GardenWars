@@ -29,6 +29,37 @@ Because a slot can only be in the party once, two jobs on the same slot can't be
 | 16 | Specialist | Beastmaster | Rinoa | Combine (Angelo) | Rinoa and Angelo |
 | 17 | Specialist | Bard | Selphie | Slot | Selphie's music; classic Bard |
 
+## Starter kits
+
+Given at enrollment by `mod/scripts/bghoke_2.gws` (ADDMAGIC to character 0, ADDITEM).
+Until the cadet plays on their job's own slot, everything goes to character 0 (the Squall slot).
+
+| Id | Job | Magic | Items |
+|---|---|---|---|
+| 1 | Gunblade specialist | Fire ×10 | Potion ×5 |
+| 2 | Pugilist | Protect ×5 | Potion ×8 |
+| 3 | Dual blades | Haste ×3 | Potion ×5 |
+| 4 | Thief | Blind ×10, Sleep ×5 | Potion ×5, Echo Screen ×3 |
+| 5 | Paladin | Cure ×10, Protect ×5 | Phoenix Down ×2 |
+| 6 | Dark knight | Drain ×5, Bio ×5 | Potion ×5 |
+| 7 | Sniper | Blind ×5 | Normal Ammo ×20, Shotgun Ammo ×5 |
+| 8 | Machine gunner | Slow ×5 | Normal Ammo ×40, Potion ×3 |
+| 9 | Heavy weapons | none | Shotgun Ammo ×10, Fire Ammo ×5, Potion ×3 |
+| 10 | Black mage | Fire, Blizzard, Thunder ×15 each | none |
+| 11 | White mage | Cure ×20, Esuna ×5, Protect ×5 | Phoenix Down ×2 |
+| 12 | Sorcerer | Bio ×5, Slow ×5, Sleep ×10 | none |
+| 13 | Summoner | Scan ×10, Cure ×5 | Potion ×3 |
+| 14 | Blue mage | Scan ×10, Blind ×5 | Potion ×5 |
+| 15 | Red mage | Fire ×8, Cure ×8 | Potion ×3 |
+| 16 | Beastmaster | Scan ×5, Protect ×5 | Potion ×5 |
+| 17 | Bard | Shell ×5, Silence ×5 | Echo Screen ×5 |
+
+Starting Gil by hometown (`VAR 761`): Balamb 300, Timber 200, Dollet 400, Deling City 600,
+Winhill 250, Trabia 150, Fisherman's Horizon 350.
+
+Not in kits yet: GFs (no field opcode grants one; the original gives them through story
+scripts) and job abilities. Both need the per-slot work below.
+
 ## Open questions
 
 - **Seifer and Edea slots** (ids 5, 6, 12, 13): they only join for short stretches in the

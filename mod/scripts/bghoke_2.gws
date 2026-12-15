@@ -136,6 +136,357 @@ with
 @gw_job_done:
     POPM_B 762
 
+    ; --- starter kit by job (VAR 762). ADDMAGIC: character, magic id, amount.
+    ; ADDITEM: amount, item id. The cadet is character 0 until job slots are wired up.
+    ; Kit table: docs/jobs.md. Magic and item ids: FF8 Modding Wiki lists.
+    PSHM_B 762
+    PSHN_L 1
+    CAL 6          ; EQ
+    JPF @gw_kit_not_1
+    PSHN_L 0
+    PSHN_L 1
+    PSHN_L 10
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_1:
+    PSHM_B 762
+    PSHN_L 2
+    CAL 6          ; EQ
+    JPF @gw_kit_not_2
+    PSHN_L 0
+    PSHN_L 29
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 8
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_2:
+    PSHM_B 762
+    PSHN_L 3
+    CAL 6          ; EQ
+    JPF @gw_kit_not_3
+    PSHN_L 0
+    PSHN_L 35
+    PSHN_L 3
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_3:
+    PSHM_B 762
+    PSHN_L 4
+    CAL 6          ; EQ
+    JPF @gw_kit_not_4
+    PSHN_L 0
+    PSHN_L 38
+    PSHN_L 10
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 40
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    PSHN_L 3
+    PSHN_L 14
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_4:
+    PSHM_B 762
+    PSHN_L 5
+    CAL 6          ; EQ
+    JPF @gw_kit_not_5
+    PSHN_L 0
+    PSHN_L 21
+    PSHN_L 10
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 29
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 2
+    PSHN_L 7
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_5:
+    PSHM_B 762
+    PSHN_L 6
+    CAL 6          ; EQ
+    JPF @gw_kit_not_6
+    PSHN_L 0
+    PSHN_L 44
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 12
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_6:
+    PSHM_B 762
+    PSHN_L 7
+    CAL 6          ; EQ
+    JPF @gw_kit_not_7
+    PSHN_L 0
+    PSHN_L 38
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 20
+    PSHN_L 101
+    ADDITEM
+    PSHN_L 5
+    PSHN_L 102
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_7:
+    PSHM_B 762
+    PSHN_L 8
+    CAL 6          ; EQ
+    JPF @gw_kit_not_8
+    PSHN_L 0
+    PSHN_L 36
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 40
+    PSHN_L 101
+    ADDITEM
+    PSHN_L 3
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_8:
+    PSHM_B 762
+    PSHN_L 9
+    CAL 6          ; EQ
+    JPF @gw_kit_not_9
+    PSHN_L 10
+    PSHN_L 102
+    ADDITEM
+    PSHN_L 5
+    PSHN_L 104
+    ADDITEM
+    PSHN_L 3
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_9:
+    PSHM_B 762
+    PSHN_L 10
+    CAL 6          ; EQ
+    JPF @gw_kit_not_10
+    PSHN_L 0
+    PSHN_L 1
+    PSHN_L 15
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 4
+    PSHN_L 15
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 7
+    PSHN_L 15
+    ADDMAGIC
+    JMP @gw_kit_done
+@gw_kit_not_10:
+    PSHM_B 762
+    PSHN_L 11
+    CAL 6          ; EQ
+    JPF @gw_kit_not_11
+    PSHN_L 0
+    PSHN_L 21
+    PSHN_L 20
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 27
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 29
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 2
+    PSHN_L 7
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_11:
+    PSHM_B 762
+    PSHN_L 12
+    CAL 6          ; EQ
+    JPF @gw_kit_not_12
+    PSHN_L 0
+    PSHN_L 12
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 36
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 40
+    PSHN_L 10
+    ADDMAGIC
+    JMP @gw_kit_done
+@gw_kit_not_12:
+    PSHM_B 762
+    PSHN_L 13
+    CAL 6          ; EQ
+    JPF @gw_kit_not_13
+    PSHN_L 0
+    PSHN_L 50
+    PSHN_L 10
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 21
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 3
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_13:
+    PSHM_B 762
+    PSHN_L 14
+    CAL 6          ; EQ
+    JPF @gw_kit_not_14
+    PSHN_L 0
+    PSHN_L 50
+    PSHN_L 10
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 38
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_14:
+    PSHM_B 762
+    PSHN_L 15
+    CAL 6          ; EQ
+    JPF @gw_kit_not_15
+    PSHN_L 0
+    PSHN_L 1
+    PSHN_L 8
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 21
+    PSHN_L 8
+    ADDMAGIC
+    PSHN_L 3
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_15:
+    PSHM_B 762
+    PSHN_L 16
+    CAL 6          ; EQ
+    JPF @gw_kit_not_16
+    PSHN_L 0
+    PSHN_L 50
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 29
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 1
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_16:
+    PSHM_B 762
+    PSHN_L 17
+    CAL 6          ; EQ
+    JPF @gw_kit_not_17
+    PSHN_L 0
+    PSHN_L 30
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 0
+    PSHN_L 41
+    PSHN_L 5
+    ADDMAGIC
+    PSHN_L 5
+    PSHN_L 14
+    ADDITEM
+    JMP @gw_kit_done
+@gw_kit_not_17:
+@gw_kit_done:
+
+    ; --- starting Gil by hometown (VAR 761)
+    PSHM_B 761
+    PSHN_L 1
+    CAL 6          ; EQ
+    JPF @gw_gil_not_1
+    PSHN_L 300
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_1:
+    PSHM_B 761
+    PSHN_L 2
+    CAL 6          ; EQ
+    JPF @gw_gil_not_2
+    PSHN_L 200
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_2:
+    PSHM_B 761
+    PSHN_L 3
+    CAL 6          ; EQ
+    JPF @gw_gil_not_3
+    PSHN_L 400
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_3:
+    PSHM_B 761
+    PSHN_L 4
+    CAL 6          ; EQ
+    JPF @gw_gil_not_4
+    PSHN_L 600
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_4:
+    PSHM_B 761
+    PSHN_L 5
+    CAL 6          ; EQ
+    JPF @gw_gil_not_5
+    PSHN_L 250
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_5:
+    PSHM_B 761
+    PSHN_L 6
+    CAL 6          ; EQ
+    JPF @gw_gil_not_6
+    PSHN_L 150
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_6:
+    PSHM_B 761
+    PSHN_L 7
+    CAL 6          ; EQ
+    JPF @gw_gil_not_7
+    PSHN_L 350
+    ADDGIL
+    JMP @gw_gil_done
+@gw_gil_not_7:
+@gw_gil_done:
+    PSHN_L 0
+    PSHN_L $enroll_kit
+    PSHN_L 16
+    PSHN_L 35
+    AMESW
+
     ; --- Garden = Balamb (1), enrolled flag
     PSHN_L 1
     POPM_B 763

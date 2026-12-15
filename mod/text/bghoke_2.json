@@ -40,6 +40,7 @@
     "enroll_ranged": "Dr. Aldane\n“Which ranged track?”\nSniper\nMachine gunner\nHeavy weapons",
     "enroll_magic": "Dr. Aldane\n“Which school of magic?”\nBlack mage\nWhite mage\nSorcerer\nSummoner",
     "enroll_special": "Dr. Aldane\n“Which specialist track?”\nBlue mage\nRed mage\nBeastmaster\nBard",
+    "enroll_kit": "Received your {a9}starter kit{aa} and travel money!",
     "enroll_done": "Dr. Aldane\n“That's the paperwork done.\n Welcome to Balamb Garden, {0330}.”"
   }
 }
