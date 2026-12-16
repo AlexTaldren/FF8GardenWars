@@ -4,7 +4,8 @@
 ; Garden Wars save variables (see docs/variables.md).
 ;
 ; AASK takes 8 values: window, message, first choice line, last choice line,
-; default line, cancel line, x, y. The chosen line number comes back in TEMP 0.
+; default line, cancel line, x, y. The choice comes back in TEMP 0 as an index counted
+; from the first choice line (0 = first choice), the same way the original scripts read it.
 script kadowaki::engi
 find
     PSHN_L 0
@@ -24,10 +25,12 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
+    PSHN_L 1
+    CAL 0          ; ADD (choice index is 0-based)
     POPM_B 761
 
     ; --- job (training track), in two steps; one window can't hold every job.
-    ; Step 1, path: choice lines 2..6 -> TEMP 1 (2 Melee, 3 Knight, 4 Ranged, 5 Magic, 6 Specialist)
+    ; Step 1, path: choice lines 2..6 -> TEMP 1 (0 Melee, 1 Knight, 2 Ranged, 3 Magic, 4 Specialist)
     PSHN_L 0
     PSHN_L $enroll_path
     PSHN_L 2
@@ -40,10 +43,10 @@ with
     PSHI_L 0
     POPI_L 1
 
-    ; Step 2, job -> VAR 762. Job id = first id of the path + (chosen line - 2).
+    ; Step 2, job -> VAR 762. Job id = first id of the path + choice index.
     ; Ids are listed in docs/jobs.md and must not change once released.
     PSHI_L 1
-    PSHN_L 2
+    PSHN_L 0
     CAL 6          ; EQ
     JPF @gw_not_melee
     PSHN_L 0
@@ -56,12 +59,12 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L -1
+    PSHN_L 1
     CAL 0          ; ADD
     JMP @gw_job_done
 @gw_not_melee:
     PSHI_L 1
-    PSHN_L 3
+    PSHN_L 1
     CAL 6          ; EQ
     JPF @gw_not_knight
     PSHN_L 0
@@ -74,12 +77,12 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L 3
+    PSHN_L 5
     CAL 0          ; ADD
     JMP @gw_job_done
 @gw_not_knight:
     PSHI_L 1
-    PSHN_L 4
+    PSHN_L 2
     CAL 6          ; EQ
     JPF @gw_not_ranged
     PSHN_L 0
@@ -92,12 +95,12 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L 5
+    PSHN_L 7
     CAL 0          ; ADD
     JMP @gw_job_done
 @gw_not_ranged:
     PSHI_L 1
-    PSHN_L 5
+    PSHN_L 3
     CAL 6          ; EQ
     JPF @gw_not_magic
     PSHN_L 0
@@ -110,12 +113,12 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L 8
+    PSHN_L 10
     CAL 0          ; ADD
     JMP @gw_job_done
 @gw_not_magic:
     PSHI_L 1
-    PSHN_L 6
+    PSHN_L 4
     CAL 6          ; EQ
     JPF @gw_not_special
     PSHN_L 0
@@ -128,7 +131,7 @@ with
     PSHN_L 20
     AASK
     PSHI_L 0
-    PSHN_L 12
+    PSHN_L 14
     CAL 0          ; ADD
     JMP @gw_job_done
 @gw_not_special:
