@@ -1,0 +1,19 @@
+{
+  // Cadet Day One, scene 2: walking from the infirmary to the classroom with Instructor Vey
+  // (Quistis's model). Same beats as the original walk, new conversation.
+  "map": "bgroad_6",
+  "strings": {
+    "1": "Instructor Vey\n“{0330}.\n You've gone quiet. Second thoughts?”",
+    "2": "{0330}\n“...Not really.”",
+    "3": "Instructor Vey\n“...Not really.”",
+    "4": "Instructor Vey\n“Hahaha!”",
+    "5": "{0330}\n“What's so funny?”",
+    "6": "Instructor Vey\n“Nothing!  It's what every cadet\n says on their first day.”",
+    "7": "Instructor Vey\n“The quiet ones usually turn out\n to be the best contractors.”",
+    "8": "{0330}\n“I'm not here to make friends.”",
+    "9": "Instructor Vey\n“No?”",
+    "10": "Instructor Vey\n“Then what are you\n here for?”",
+    "11": "{0330}\n“To get paid...”",
+    "12": "Instructor Vey\n“...Spoken like a mercenary!”"
+  }
+}

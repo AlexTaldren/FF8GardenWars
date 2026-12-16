@@ -1,0 +1,36 @@
+{
+  // Cadet Day One, scene 3: the first class. Instructor Vey (Quistis's model) briefs the
+  // new intake and sends the cadet to the Fire Cavern field exercise, which grants the
+  // first GF. "Rook" is a rival classmate on Seifer's model.
+  // Strings 27+ (card game, stats, notice board) are unchanged for now.
+  "map": "bgroom_1",
+  "strings": {
+    "0": "Instructor Vey\n“Good morning, cadets.”",
+    "1": "Instructor Vey\n“Welcome to your first day at Balamb.”",
+    "2": "Instructor Vey\n“You've all heard the rumors about the war\n on the mainland...”{01}“Yes, the contract board is busy.\n No, none of you are going anywhere near it.”",
+    "3": "Instructor Vey\n“Nobody takes a contract until they\n pass the field exercise and the\n written test for SeeD rank.”",
+    "4": "Instructor Vey\n“Second-years have free time until\n the afternoon session.”{01}“Just be sure you're in top condition.”",
+    "5": "Instructor Vey\n“Meet in the hall at 1600 hours.\n I'll post the squad assignments there.”",
+    "6": "Instructor Vey\n“Any questions?”",
+    "7": "Instructor Vey\n“Oh, and Rook!”",
+    "8": "Instructor Vey\n“Training blades stay blunt\n in my class.”{01}“Be careful from now on.”",
+    "9": "Instructor Vey\n“Second-years,\n I will see you all later.”",
+    "10": "Instructor Vey\n“And {0330},\n I need to talk to you.”",
+    "11": "Instructor Vey\n“New cadets start with a field exercise\n at the {0625}{ae}Fire Cavern{af}{0627}.”",
+    "12": "Instructor Vey\n“There's a Guardian Force sleeping down\n there. Bring it back and you've earned\n your place in this class.”",
+    "13": "(...I only got off the ferry\n this morning.)",
+    "14": "Instructor Vey\n“Hm?  Not ready?”",
+    "15": "{0330}\n“...I'm ready.”",
+    "16": "Instructor Vey\n“Then let's get going.”",
+    "17": "Instructor Vey\n“If you want to brush up first,\n you can review your lessons\n at the {0625}{ae}study panel{af}{0627}.”",
+    "18": "Instructor Vey\n“I'll be waiting at the {0625}{ae}front gate{af}{0627},\n so come down when you're ready.”",
+    "19": "Instructor Vey\n“You can access the\n {0625}{ae}study panel{af}{0627}\n from {0625}{ae}your seat{af}{0627}.”",
+    "20": "Instructor Vey\n“{0330}, where are you going?\n I said I needed to talk to you.”",
+    "21": "“First day and already\n the instructor's pet?”",
+    "22": "“Try to smile a little when\n you're talking to Instructor Vey.”",
+    "23": "“Vey only picks the ones\n she thinks will last.”",
+    "24": "“A private briefing with Instructor Vey...”",
+    "25": "“I...I'm so jealous!\n Maybe I should've fainted in line, too...”",
+    "26": "“Should anything happen to Instructor Vey,\n her fan club will get you back!”"
+  }
+}
