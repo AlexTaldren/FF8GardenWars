@@ -1,0 +1,19 @@
+; Cadet Day One: skip the FMV of the instructor arriving at the infirmary.
+; bghoke_3 is the short bed scene between the enrollment desk and the instructor's
+; entrance. It plays movie 1 and then jumps back to bghoke_2. Derek got a black screen
+; there (2026-12-16), and Garden Wars doesn't need the movie, so both movie steps go.
+script squall::default
+find
+    PSHN_L 1
+    PSHN_L 1
+    MOVIEREADY
+with
+end
+script squall::default
+find
+    FADEBLACK
+    MOVIE
+    MOVIESYNC
+with
+    FADEBLACK
+end
